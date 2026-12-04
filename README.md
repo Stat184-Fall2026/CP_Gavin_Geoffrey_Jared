@@ -1,10 +1,10 @@
-# Project Title
+# Basketball Analysis
 
-Write a 1-2 sentences that quickly and clearly convey what your repo is for.
+This Repo is for our team here at Big Data Business to communicate with each other. We will also use this Repo to upload our code changes, such that we all are able to work and see each others changes.
 
 ## Overview
 
-Expand on those introductory sentences with a brief but informative description of your project's purpose and goals. This section should help visitors decide whether they should dig deeper into your repo/project.
+Our goal is to explore professional basketball player data, from the 2025-2026 season, along with their salaries for that year, and see what the relationship is between how much they are getting paid and their average points, rebounds, and assists for the season. We also have a sub-goal of seeing how much each team is spending on salaries for their 7 most expensive players and their win percentage for the season.
 
 ### Interesting Insight (Optional)
 
@@ -12,17 +12,26 @@ This is optional but highly recommended. You'll include one interesting insight 
 
 ## Data Sources and Acknowledgements
 
-Be sure to list where you got any data used within the project. Be sure to acknowledge any one whose work or elements you're drawing upon.
+[Here](https://www.espn.com/nba/salaries/_/year/2026) is where we got our salary data of the players for the 2025-2026 season. [This](https://www.basketball-reference.com/leagues/NBA_2026_per_game.html) is where we got our data for the players stats for the season. Lastly, [here](https://www.basketball-reference.com/leagues/NBA_2026.html) is where we got our team win percentage data.
 
 ## Current Plan
 
-Provide some information about what you intend to do with the project. You can additionally refer the visitor to your detailed plan document.
+Please see [here] for our detailed plan, that goes step by step how this project was created.
 
 ## Repo Structure
 
-Use this section to explain the structure of your repo. This should help visitors quickly figure out where they should look to find certain elements. Further, you can use this space to highlight and briefly explain important/key files in the repo.
-
+In this repo, you will find our Work in Progress Presentation, where our presentation that we gave on our current project is at as of 12/7/2026. Here you will also find our project checklist where we go through how we broke up this project up, and the deadlines that our Supervisor gave us. We also included a document of the steps that we took to create this project. There is also a project context document, where it goes over what is expected from us from our Supervisor. Lastly, you will find our REAMME, where we go into more depth about what this repo is, why we did this project, and who is responsible for the work you see.
 
 ## Authors
 
-Give information about who are the authors of the project and how people can get in touch if they have questions.
+There are a total of three of us who actively worked and contributed to this project, while we had a supervisor whom supported us in the background. Those members and roles are listed below:
+
+- Jared Stoddart, jjs8861\@psu.edu, Data Manager/Coder
+
+- Gavin Reinhert, gtr5130\@psu.edu, Analytics Lead/Coder
+
+- Geoffrey Sauk, ges5153\@psu.edu, Communication Lead/Coder
+
+- Neil Hatfield, njh5464\@psu.edu, Supervisor
+
+If you have any questions about this project or just want to chat about some of the interesting things we found, please reach out to Geoffrey, and one of us will get in contact.
