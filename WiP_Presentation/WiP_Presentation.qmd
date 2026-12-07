@@ -13,7 +13,7 @@ format:
     transition: fade
 ---
 
-## Context
+## Goals and Subgoals
 
 1.  To explore professional basketball player data, from the 2025-2026 season, along with their salaries for that year, and see what the relationship is between how much they are getting paid and their average points, rebounds, and assists for the season.
 
@@ -23,7 +23,7 @@ format:
 
 ## Who Are Our Top Performers {.smaller}
 
-![Table 1](scoring_Table.png){width="712" height="238"}
+![Table 1](scoring_Table.png){width="712" height="238" fig-alt="Table that shows the top ten players with the highest average points per game."}
 
 Looking at Table 1 above, we can see the top ten scorers in the league for the 2025-2026 season. Some interesting things to note are:
 
@@ -35,7 +35,7 @@ Looking at Table 1 above, we can see the top ten scorers in the league for the 2
 
 ## High Impact Players {.smaller}
 
-![Figure 1](impact_Plot.png)
+![Figure 1](impact_Plot.png){fig-alt="This scatter plot compares rebounds plus assists per game on the y-axis and average points per game on the x-axis. Upper-right quadrant has our high impact players."}
 
 ## Eastern vs. Western Conference
 
@@ -55,7 +55,7 @@ Looking at Table 1 above, we can see the top ten scorers in the league for the 2
 
 1.  We ran into some issues while scraping the team salaries.
 
-2.  We would like to input all of the different team logos into our graphs when apporiate, and use those as the geoms instead of more bold circles as seen in Figure 1.
+2.  We would like to input all of the different team logos into our graphs when appropriate, and use those as the geom instead of more bold circles as seen in Figure 1.
 
 While we ran into some speed bumps, we are still on pace to meet our deadlines.
 
