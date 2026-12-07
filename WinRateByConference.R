@@ -1,0 +1,28 @@
+# Step 1: Load Packages ----
+## Needed Packages:{tidyverse}, {rvest}
+library(tidyverse)
+library(rvest)
+library(readr)
+
+tidy_Nba_Conference <- read_csv("tidy_Nba_Conference.csv")
+View(tidy_Nba_Conference)
+
+ggplot(
+  tidy_Nba_Conference,
+  aes(
+    x = Conference,
+    y = win_Rate,
+    fill = Conference
+  )
+) +
+  geom_boxplot() + 
+  labs(
+    x = "Conference",
+    y = "Win Rate",
+    fill = "Conference",
+    title = "Win Rates by Conference"
+  ) +
+  scale_fill_manual(values = c("E" = "blue", "W" = "red")) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+ggsave("Win Rate by Conference.png")
