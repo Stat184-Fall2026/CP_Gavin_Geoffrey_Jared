@@ -1,57 +1,72 @@
 ---
-title: "Your Title"
+title: "Big Data Business: Basketball Analysis"
 subtitle: "A Work-in-Progress Presentation"
 authors:
-  - "Author 1"
-  - "Author 2"
-  - "Author 3"
+  - "Jared Stoddart"
+  - "Gavin Reinhert"
+  - "Geoffrey Sauk"
 format: 
   revealjs:
+    logo: logo.png
     embed-resources: true
-    theme: simple
+    theme: dark
     transition: fade
 ---
 
-<!-- You can customize the revealjs options. I've attempted to highlight some of the keywords to help you. Check out the Reveal JS Quarto guide for more details, options, and examples: https://quarto.org/docs/presentations/revealjs/ Delete this comment when you're finished with it. -->
-
 ## Context
 
-Provide some information about your context and data here.
+1.  To explore professional basketball player data, from the 2025-2026 season, along with their salaries for that year, and see what the relationship is between how much they are getting paid and their average points, rebounds, and assists for the season.
 
-## An Insight
+    1.  Seeing how much each team is spending on salaries for their 7 most expensive players and their win percentage for the season.
 
-Give an insight your group has developed about the data and context as a result of your work.
+    2.  Compare the Eastern and Western Conference and see which one has higher win rates and compare the spending between the two.
 
-Here is an example of a plot on the slide.
-```{r}
-#| label: fig-test
-#| fig-cap: "Example Plot"
-#| fig-alt: !expr get_alt_text(get_last_plot())
+## Who Are Our Top Performers {.smaller}
 
-library(ggplot2)
-data(diamonds)
-ggplot(
-  data = diamonds,
-  mapping = aes(x = clarity, y = price)
-) +
-  geom_boxplot() +
-  labs(
-    x = "Clarity",
-    y = "Price (USD)",
-    alt = "Side-by-side box plots of diamond price by clarity classification."
-  ) +
-  theme_bw()
+![Table 1](scoring_Table.png){width="712" height="238"}
 
-```
+Looking at Table 1 above, we can see the top ten scorers in the league for the 2025-2026 season. Some interesting things to note are:
 
-## Additional Insight
+- No team has more than one player in the top ten.
 
-You may have additional insights but don't go crazy. Remember you only have ~5 minutes.
+- First and second are further apart, while third to tenth are closer to each other.
 
-## Current Challenge
+- Luka Dončić and Nikola Jokić can have high points, rebounds, and assists per game.
 
-Describe a current challenge you're wrestling with and would like to hear some ideas from your peers about how to tackle.
+## High Impact Players {.smaller}
 
-## References
+![Figure 1](impact_Plot.png)
 
-This is where you can put reference information for where you got your data. You do not need to spend any of your presentation time on this slide. If you cited any other published work in your presentation, include those references here as well.
+## Eastern vs. Western Conference
+
+- The Eastern Conference had on average a higher win rate than the Western Conference
+
+  - Western Conference has two of the highest win rates team
+
+  - Eastern conference has the lowest two win rates.
+
+- We plan on exploring this relationship more, especially while comparing it to total salaries.
+
+  - Due to some challenges which we will talk about next, we have not had the opportunity to look at that yet
+
+- If you are interested at looking at our box-plot for that, feel free to check out our README file afterwards.
+
+## Current Challenges
+
+1.  We ran into some issues while scraping the team salaries.
+
+2.  We would like to input all of the different team logos into our graphs when apporiate, and use those as the geoms instead of more bold circles as seen in Figure 1.
+
+While we ran into some speed bumps, we are still on pace to meet our deadlines.
+
+## References {.smaller}
+
+If you want to access any of our code, images, data tables, our our plans please check our README page.
+
+- “2025-26 NBA Player Stats: Per Game.” Basketball-Reference.Com, https://www.basketball-reference.com/leagues/NBA_2026_per_game.html. Accessed 6 Dec. 2026.
+
+- “2025-26 NBA Season Summary.” Basketball-Reference.Com, https://www.basketball-reference.com/leagues/NBA_2026.html. Accessed 6 Dec. 2026.
+
+- “NBA Player Salaries - National Basketball Association - ESPN.” ESPN.Com, https://www.espn.com/nba/salaries/\_/year/2026. Accessed 6 Dec. 2026.
+
+GenAI was used to create Company logo in the bottom right hand corner instead of using other copyrighted logos.
