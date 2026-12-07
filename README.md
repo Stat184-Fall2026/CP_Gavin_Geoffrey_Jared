@@ -1,4 +1,4 @@
-# Basketball Analysis
+# Basketball Analytics
 
 This Repo is for our team here at Big Data Business to communicate with each other. We will also use this Repo to upload our code changes, such that we all are able to work and see each others changes.
 

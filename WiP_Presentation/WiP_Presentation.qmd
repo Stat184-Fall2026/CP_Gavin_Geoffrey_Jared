@@ -1,5 +1,5 @@
 ---
-title: "Big Data Business: Basketball Analysis"
+title: "Big Data Business: Basketball Analytics"
 subtitle: "A Work-in-Progress Presentation"
 authors:
   - "Jared Stoddart"
@@ -29,9 +29,9 @@ Looking at Table 1 above, we can see the top ten scorers in the league for the 2
 
 - No team has more than one player in the top ten.
 
-- First and second are further apart, while third to tenth are closer to each other.
+- First and second points per game are the only ones in the league to have more than 30 PPG.
 
-- Luka Dončić and Nikola Jokić can have high points, rebounds, and assists per game.
+- Luka Dončić and Nikola Jokić have high points, rebounds, and assists per game.
 
 ## High Impact Players {.smaller}
 
@@ -61,7 +61,7 @@ While we ran into some speed bumps, we are still on pace to meet our deadlines.
 
 ## References {.smaller}
 
-If you want to access any of our code, images, data tables, our our plans please check our README page.
+If you want to access any of our code, images, data tables, or our plans, please check our README page.
 
 - “2025-26 NBA Player Stats: Per Game.” Basketball-Reference.Com, https://www.basketball-reference.com/leagues/NBA_2026_per_game.html. Accessed 6 Dec. 2026.
 
@@ -69,4 +69,4 @@ If you want to access any of our code, images, data tables, our our plans please
 
 - “NBA Player Salaries - National Basketball Association - ESPN.” ESPN.Com, https://www.espn.com/nba/salaries/\_/year/2026. Accessed 6 Dec. 2026.
 
-GenAI was used to create Company logo in the bottom right hand corner instead of using other copyrighted logos.
+GenAI was used to create the Company logo in the bottom right hand corner.
