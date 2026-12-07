@@ -1,0 +1,11 @@
+---
+title: "Plans"
+authors:
+  - "Jared Stoddart"
+  - "Gavin Reinhert"
+  - "Geoffrey Sauk"
+date: "2026-12-07"
+output: html_document
+---
+
+## Step 1, Create GitHub

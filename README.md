@@ -1,4 +1,4 @@
-# Basketball Analysis
+# Basketball Analytics
 
 This Repo is for our team here at Big Data Business to communicate with each other. We will also use this Repo to upload our code changes, such that we all are able to work and see each others changes.
 
@@ -6,9 +6,11 @@ This Repo is for our team here at Big Data Business to communicate with each oth
 
 Our goal is to explore professional basketball player data, from the 2025-2026 season, along with their salaries for that year, and see what the relationship is between how much they are getting paid and their average points, rebounds, and assists for the season. We also have a sub-goal of seeing how much each team is spending on salaries for their 7 most expensive players and their win percentage for the season.
 
-### Interesting Insight (Optional)
+### Interesting Insight
 
-This is optional but highly recommended. You'll include one interesting insight from your project as part of the README. This insight is most effective when you include a visual. Keep in mind that this visual must be included as an image file (e.g., JPG, PNG, etc.). You can export plots created with `{ggplot2}` by using the function `ggsave`.
+One interesting thing that we noticed was when we looked at win rates of teams separated by their conferences. As you can see in Figure 1 below, the Eastern Conference has on average more wins than the Western Conference, but also has less variability in the win rates. When looking at the Western Conference, they have the team with the highest win rate, and the Eastern has the team with the lowest win rate, but still the Eastern has the higher average win rate.
+
+![Figure 1](Win%20Rate%20by%20Conference.png){height="4in"}
 
 ## Data Sources and Acknowledgements
 
