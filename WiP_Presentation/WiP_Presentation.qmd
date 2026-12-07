@@ -7,7 +7,6 @@ authors:
   - "Geoffrey Sauk"
 format: 
   revealjs:
-    logo: logo.png
     embed-resources: true
     theme: dark
     transition: fade
@@ -68,5 +67,3 @@ If you want to access any of our code, images, data tables, or our plans, please
 - “2025-26 NBA Season Summary.” Basketball-Reference.Com, https://www.basketball-reference.com/leagues/NBA_2026.html. Accessed 6 Dec. 2026.
 
 - “NBA Player Salaries - National Basketball Association - ESPN.” ESPN.Com, https://www.espn.com/nba/salaries/\_/year/2026. Accessed 6 Dec. 2026.
-
-GenAI was used to create the Company logo in the bottom right hand corner.
