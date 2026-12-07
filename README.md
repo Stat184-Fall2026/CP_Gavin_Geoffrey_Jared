@@ -10,7 +10,7 @@ Our goal is to explore professional basketball player data, from the 2025-2026 s
 
 One interesting thing that we noticed was when we looked at win rates of teams separated by their conferences. As you can see in Figure 1 below, the Eastern Conference has on average more wins than the Western Conference, but also has less variability in the win rates. When looking at the Western Conference, they have the team with the highest win rate, and the Eastern has the team with the lowest win rate, but still the Eastern has the higher average win rate.
 
-![Figure 1](Win%20Rate%20by%20Conference.png){height="4in"}
+![Figure 1](win_Rate_Converence.png){width="501"}
 
 ## Data Sources and Acknowledgements
 
