@@ -21,7 +21,7 @@ ggplot(
     fill = "Conference",
     title = "Win Rates by Conference"
   ) +
-  scale_fill_manual(values = c("E" = "blue", "W" = "red")) +
+  scale_fill_manual(values = c("Eastern" = "blue", "Western" = "red")) +
   theme_minimal() +
-  theme(legend.position = "bottom")
+  theme(legend.position = "none")
 ggsave("win_Rate_Converence.png")
