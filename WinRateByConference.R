@@ -4,7 +4,8 @@ library(tidyverse)
 library(rvest)
 library(readr)
 
-tidy_Nba_Conference <- read_csv("Stat184/Big Data/CP_Gavin_Geoffrey_Jared/tidy_Nba_Conference.csv")
+
+tidy_Nba_Conference <- read_csv("tidy_Nba_Conference.csv")
 View(tidy_Nba_Conference)
 ggplot(
   tidy_Nba_Conference,

@@ -3,23 +3,27 @@
 ## Co-Coder: Gavin Reinhert 
 ## Tidy NBA Advanced Stats and NBA Team Datasets and then join them together,
 ## change Team names to the abbreviated form and un-abbreviate Eastern and 
-## Western
+## Western. Also, get total salaries from main players, and join the datasets
+## together.
 
 # Step 0: Install any needed packages that are not installed
-## install.packages(pkgs = c("tidyverse", "rvest", "readr"))
+## install.packages(pkgs = c("tidyverse", "rvest", "readr", "readxl"))
 
 # Step 1: Load Packages ----
-## Needed Packages:{tidyverse}, {rvest} , {readr}
+## Needed Packages:{tidyverse}, {rvest}, {readr}, {readxl}
 library(tidyverse)
 library(rvest)
 library(readr)
+library(readxl)
 
 # Step 2: Load Data and double check they are what we want
-nba_Advanced_Stats <- read_csv("nba_Advanced_Stats.csv")
-nba_Teams <- read_csv("nba_Teams.csv")
+nba_Advanced_Stats <- read_csv("Stat184/Big Data/CP_Gavin_Geoffrey_Jared/nba_Advanced_Stats.csv")
+nba_Teams <- read_csv("Stat184/Big Data/CP_Gavin_Geoffrey_Jared/nba_Teams.csv")
+player_Main_Team <- read_excel("Stat184/Big Data/CP_Gavin_Geoffrey_Jared/player_Main_Team.xlsx")
 
 View(nba_Advanced_Stats)
 View(nba_Teams)
+View(player_Main_Team)
 
 # Step 3: Tidy Advanced Stats Dataset
 tidy_Nba_Advanced_Stats <- nba_Advanced_Stats |>
@@ -54,34 +58,34 @@ View(tidy_Nba_Conference)
 tidy_Nba_Conference <- tidy_Nba_Conference |>
   ##Step 6A: Change Team names
   mutate(Team = case_when(
-    Team == "Atlanta Hawks*" ~ "ATL*",
-    Team == "Boston Celtics*" ~ "BOS*",
-    Team == "Brooklyn Nets" ~ "BKN",
-    Team == "Charlotte Hornets" ~ "CHA",
+    Team == "Atlanta Hawks*" ~ "ATL",
+    Team == "Boston Celtics*" ~ "BOS",
+    Team == "Brooklyn Nets" ~ "BRK",
+    Team == "Charlotte Hornets" ~ "CHO",
     Team == "Chicago Bulls" ~ "CHI",
-    Team == "Cleveland Cavaliers*" ~ "CLE*",
+    Team == "Cleveland Cavaliers*" ~ "CLE",
     Team == "Dallas Mavericks" ~ "DAL",
-    Team == "Denver Nuggets*" ~ "DEN*",
-    Team == "Detroit Pistons*" ~ "DET*",
+    Team == "Denver Nuggets*" ~ "DEN",
+    Team == "Detroit Pistons*" ~ "DET",
     Team == "Golden State Warriors" ~ "GSW",
-    Team == "Houston Rockets*" ~ "HOU*",
+    Team == "Houston Rockets*" ~ "HOU",
     Team == "Indiana Pacers" ~ "IND",
     Team == "Los Angeles Clippers" ~ "LAC",
-    Team == "Los Angeles Lakers*" ~ "LAL*",
+    Team == "Los Angeles Lakers*" ~ "LAL",
     Team == "Memphis Grizzlies" ~ "MEM",
     Team == "Miami Heat" ~ "MIA",
     Team == "Milwaukee Bucks" ~ "MIL",
-    Team == "Minnesota Timberwolves*" ~ "MIN*",
+    Team == "Minnesota Timberwolves*" ~ "MIN",
     Team == "New Orleans Pelicans" ~ "NOP",
-    Team == "New York Knicks*" ~ "NYK*",
-    Team == "Oklahoma City Thunder*" ~ "OKC*",
-    Team == "Orlando Magic*" ~ "ORL*",
-    Team == "Philadelphia 76ers*" ~ "PHI*",
-    Team == "Phoenix Suns*" ~ "PHO*",
-    Team == "Portland Trail Blazers*" ~ "POR*",
+    Team == "New York Knicks*" ~ "NYK",
+    Team == "Oklahoma City Thunder*" ~ "OKC",
+    Team == "Orlando Magic*" ~ "ORL",
+    Team == "Philadelphia 76ers*" ~ "PHI",
+    Team == "Phoenix Suns*" ~ "PHO",
+    Team == "Portland Trail Blazers*" ~ "POR",
     Team == "Sacramento Kings" ~ "SAC",
-    Team == "San Antonio Spurs*" ~ "SAS*",
-    Team == "Toronto Raptors*" ~ "TOR*",
+    Team == "San Antonio Spurs*" ~ "SAS",
+    Team == "Toronto Raptors*" ~ "TOR",
     Team == "Utah Jazz" ~ "UTA",
     Team == "Washington Wizards" ~ "WAS",
     )
@@ -92,11 +96,22 @@ tidy_Nba_Conference <- tidy_Nba_Conference |>
     Conference == "W" ~ "Western"
     )
   )
-  
+
+# Step 7: Find total salaries for each teams main players and join to our 
+# tidy NBA Conferece dataset
+team_Salary <- player_Main_Team |>
+  ## Step7A: Select Team and salary columns, group by team, and change salary to
+  ## average salary of top rotation players
+  select(6,7) |>
+  group_by(Team) |>
+  summarise(avg_Salary = mean(salary))
+
+##Step 7B: join datasets together
+tidy_Nba_Conference <- left_join(tidy_Nba_Conference, team_Salary) 
 
 view(tidy_Nba_Conference)
 
-# Step 7: Save Dateset to csv file to access in other code later
+# Step 8: Save Dateset to csv file to access in other code later
 write.csv(tidy_Nba_Conference, "tidy_Nba_Conference.csv")
 
 
