@@ -14,7 +14,7 @@ One interesting thing that we noticed was when we looked at win rates of teams s
 
 ## Data Sources and Acknowledgements
 
-[Here](https://www.espn.com/nba/salaries/_/year/2026) is where we got our salary data of the players for the 2025-2026 season. [This](https://www.basketball-reference.com/leagues/NBA_2026_per_game.html) is where we got our data for the players stats for the season. Lastly, [here](https://www.basketball-reference.com/leagues/NBA_2026.html) is where we got our team win percentage data.
+[Here](https://www.espn.com/nba/salaries/_/year/2026) is where we got our salary data of the players for the 2025-2026 season. [This](https://www.basketball-reference.com/leagues/NBA_2026_per_game.html) is where we got our data for the players stats for the season. Lastly, [here](https://www.basketball-reference.com/leagues/NBA_2026.html) is where we got our team win percentage data. Some player's salaries data was missing due to contract issues, so we had to manually input data ourselves. We got those player's salary data here.
 
 ## Current Plan
 

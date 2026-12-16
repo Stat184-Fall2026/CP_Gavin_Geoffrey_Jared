@@ -27,11 +27,11 @@ The following checklists provide your team with an expanded listing of all eleme
 
 - [ ] Follow and apply the principles and elements of Open Science as well as PCIP.
 - [ ] Create (and update) a detailed plan for your project.
-  - [ ] Be sure to identify the three required products: [EDA Report](#eda-report), [GitHub Repo](#github-repo), and [Work-in-Progress Presentation](#work-in-progress-presentation).
-  - [ ] Incorporate details on who taking the lead role on each part.
-  - [ ] Incorporate details on who is going to be reviewing other's work at different stages.
-  - [ ] Incorporate details on how you'll use version control.
-- [ ] Place a copy of your plan in your repo.
+  - [x] Be sure to identify the three required products: [EDA Report](#eda-report), [GitHub Repo](#github-repo), and [Work-in-Progress Presentation](#work-in-progress-presentation).
+  - [x] Incorporate details on who taking the lead role on each part.
+  - [x] Incorporate details on who is going to be reviewing other's work at different stages.
+  - [x] Incorporate details on how you'll use version control.
+- [x] Place a copy of your plan in your repo.
 
 <mark>Reminder:</mark> you may not use any generative AI tools (including agents) to prepare, critique, improve, finalize, etc. your plan, in part or in whole.
 
