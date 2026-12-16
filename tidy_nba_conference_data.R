@@ -1,9 +1,9 @@
 # Tidy NBA Conference Data Set ----
 ## Coder: Geoffrey Sauk
 ## Co-Coder: Gavin Reinhert 
-## Tidy NBA Advanced Stats and NBA Team Datasets and then join them together,
-## change Team names to the abbreviated form and un-abbreviate Eastern and 
-## Western. Also, get total salaries from main players, and join the datasets
+## Tidy NBA Advanced Stats and NBA Team Data sets and then join them together,
+## created new column for win Percentage, changed Team names to the abbreviated 
+## form. Also, get average salaries from main players, and join the data sets
 ## together.
 
 # Step 0: Install any needed packages that are not installed
@@ -25,7 +25,7 @@ View(nba_Advanced_Stats)
 View(nba_Teams)
 View(player_Main_Team)
 
-# Step 3: Tidy Advanced Stats Dataset
+# Step 3: Tidy Advanced Stats Data set
 tidy_Nba_Advanced_Stats <- nba_Advanced_Stats |>
   ##Step 3A:Only interested in 3 columns, rename them, and remove rows 1 and 31
   select(3,5,6) |>
@@ -36,15 +36,15 @@ tidy_Nba_Advanced_Stats <- nba_Advanced_Stats |>
   ) |>
   slice(-1, -32) |>
   ## Step 3B: Change Wins and Loses columns to numeric, and create new column for
-  ## Win Rate
+  ## Win Percentage
   mutate(
     Wins = readr::parse_number(Wins),
     Loses = readr::parse_number(Loses),
-    win_Rate = Wins / (Wins +Loses)
+    win_Percentage = Wins * 100 / (Wins +Loses)
   )
 view(tidy_Nba_Advanced_Stats)
 
-# Step 4: Tidy NBA Teams Dataset
+# Step 4: Tidy NBA Teams Data set
 tidy_Nba_Teams <- nba_Teams |>
   ## Step 4A: Remove row 1
   select(-1)
@@ -53,10 +53,8 @@ tidy_Nba_Teams <- nba_Teams |>
 tidy_Nba_Conference <- left_join(tidy_Nba_Advanced_Stats, tidy_Nba_Teams) 
 View(tidy_Nba_Conference)
 
-# Step 6: Change Team names to abbreviations, un-abbreviate Eastern and Western,
-# and double check
+# Step 6: Change Team names to abbreviations
 tidy_Nba_Conference <- tidy_Nba_Conference |>
-  ##Step 6A: Change Team names
   mutate(Team = case_when(
     Team == "Atlanta Hawks*" ~ "ATL",
     Team == "Boston Celtics*" ~ "BOS",
@@ -90,15 +88,10 @@ tidy_Nba_Conference <- tidy_Nba_Conference |>
     Team == "Washington Wizards" ~ "WAS",
     )
   ) |>
-  ## Step 6B: Un-abbreviate Eastern and Western
-  mutate(Conference = case_when(
-    Conference == "E" ~ "Eastern",
-    Conference == "W" ~ "Western"
-    )
-  )
+
 
 # Step 7: Find total salaries for each teams main players and join to our 
-# tidy NBA Conferece dataset
+# tidy NBA Conference data set
 team_Salary <- player_Main_Team |>
   ## Step7A: Select Team and salary columns, group by team, and change salary to
   ## average salary of top rotation players
@@ -106,12 +99,12 @@ team_Salary <- player_Main_Team |>
   group_by(Team) |>
   summarise(avg_Salary = mean(salary))
 
-##Step 7B: join datasets together
+##Step 7B: join data sets together
 tidy_Nba_Conference <- left_join(tidy_Nba_Conference, team_Salary) 
 
 view(tidy_Nba_Conference)
 
-# Step 8: Save Dateset to csv file to access in other code later
-write.csv(tidy_Nba_Conference, "tidy_Nba_Conference.csv")
+# Step 8: Save data set to csv file to access in other code later
+write.csv(tidy_Nba_Conference, "Stat184/Big Data/CP_Gavin_Geoffrey_Jared/tidy_Nba_Conference.csv")
 
 
