@@ -1,13 +1,3 @@
-calc_Impact <- function(df, b) {
-  df |>
-    mutate(
-      z_PTS = (PTS - b$m_PTS) / b$s_PTS,
-      z_TRB = (TRB - b$m_TRB) / b$s_TRB,
-      z_AST = (AST - b$m_AST) / b$s_AST,
-      impact_Score = (0.50 * z_PTS) + (0.25 * z_TRB) + (0.25 * z_AST)
-    )
-}
-
 #' Basketball Impact Calculator
 #'
 #' @description

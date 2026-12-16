@@ -1,5 +1,3 @@
-
-
 #' NBA Salary Prediction and Surplus Value Calculation
 #'
 #' @description
