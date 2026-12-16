@@ -43,6 +43,8 @@ Now that we scraped our data, we each were responsible for creating our own data
 
 ## Step 2.1: Salary Data Set
 
+The first step was to scrape the NBA player salary tables from the ESPN website for the 2026 season. We used the read_html() function to access the salary tables across all 12 pages of the website and the html_elements() and html_table() functions to extract the data. Afterwards, we put all 12 tables into one list and used bind_rows() to combine them into one data set. We then cleaned up the data by using distinct() to remove any duplicate rows and na.omit() to remove rows with missing values. Lastly, we checked the data set using View(), head(), and str() to make sure the data was combined and organized correctly. These step can be found in the uploaded Basketball code R file, and the cleaned NBA salary data set was ready to be used in later steps of our project.
+
 ## Step 2.2: Player Data Set
 
 
