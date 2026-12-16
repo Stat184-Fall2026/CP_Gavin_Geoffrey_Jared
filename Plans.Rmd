@@ -1,0 +1,62 @@
+---
+title: "Plans"
+authors:
+  - "Jared Stoddart"
+  - "Gavin Reinhert"
+  - "Geoffrey Sauk"
+date: "2026-12-07"
+date-modified: now
+output: html_document
+---
+
+# Step 0: Create Our Team
+
+Created our team and filled out our team contract; where we go over our exceptions of not only each other, but what we want to accomplish during this project.
+
+## Step 0.1: Determine our projects goal
+
+We got together to determine that we wanted to learn more about the NBA 2025 Season, specifically how well each of the players did, and if the amount of money they earned, is relative to how well the performed. Performance we decided would be measured by average points per game, average rebounds per game, and average assists per game. We also wanted to learn more about the teams, specifically their win rates, and how they compare to the average salary per player. Lastly, we want to know if the win rate and average salary differ between the two conferences.
+
+##Step 0.2: Create Github Repo
+
+Created the repo based off the template our supervisor gave us. This is a HUB that we use to be able to house an up-to-date copy of our project, such that we are able to work on our own branches, before sending updates to the main project. We are also able to see what each other are doing, and can make edits and suggestions to what each other are doing. 
+
+###Step 0.2.1: README
+
+The README file on the github was edited to include an overview of our project. This file will be updated through out, but was first edited here.
+
+# Step 1: Find and collect our data
+
+We got all of our data from the espn website, links can be found on the README. We used R code to scrape them into csv files. 
+
+##Step 1.1: Visualization data
+
+Head shots used for visual purposes were collected on the NBA website and Team logos were also used for visual purposes, which were collected on the espn website.
+
+###Step 1.1.1: Update README
+
+Updated the README to include the links to where we acquired our data from.
+
+# Step 2: Tidy our data
+
+Now that we scraped our data, we each were responsible for creating our own data sets. Geoff was responsible for tidying the team win rates plus conference data set, Jared was responsible for the player data set. Gavin was responsible for the salary data set, which both Geoff and Gavin used for finishing both of their data sets respectfully. 
+
+## Step 2.1: Salary Data Set
+
+The first step was to scrape the NBA player salary tables from the ESPN website for the 2026 season. We used the read_html() function to access the salary tables across all 12 pages of the website and the html_elements() and html_table() functions to extract the data. Afterwards, we put all 12 tables into one list and used bind_rows() to combine them into one data set. We then cleaned up the data by using distinct() to remove any duplicate rows and na.omit() to remove rows with missing values. Lastly, we checked the data set using View(), head(), and str() to make sure the data was combined and organized correctly. These step can be found in the uploaded Basketball code R file, and the cleaned NBA salary data set was ready to be used in later steps of our project.
+
+## Step 2.2: Player Data Set
+
+
+##Step 2.3: Team Win Percentage and Conference Data Set
+
+First step was to scrape the advanced statistics tables from the basketball reference website. Afterwards, we isolated the three data sets that we needed, made quick small edits to removed repetitiveness in conference types, and joined all East and West conference data sets together. Lastly, saved two data sets to be CSV files to be accessed in later code. See scrape_Advanced_Stat_Code R file in Repo. 
+
+The second step can be found in the tidy_nba_conference_data R file. Using the two data sets from scrape_Advanced_Stat_Code, and using player_Main_Team data set that Jared made in previous step, we were able to focus on the columns and rows that we needed, create a new row for win/lose percentage, and add a new column for the average salary. We also changed the team names to their abbreviated name for consistency on our other data sets. Saved tidy_Nba_Conference as a CSV to access later to create our visualizations later. 
+
+#Step 3: Work in Progress Presentation
+
+Geoff was responsible for the creation of the WiP, while Jared and Gavin were responsible for the majority of the analysis for the presentation itself. Gavin did the analysis of the first table, even though we are not using that table anymore, it still was able to provide us with some information on the data we had. Jared was responsible for the High impact players graph, and we will be revisiting that in our EDA report. Geoff also did the Eastern vs Western Conference, however he knew that our presentation was going to go over the time limit, so we left the graph and analysis on our README. Doing this presentation, we were able to receive good inputs from our peers on how we should finish out our project. Our WiP file is still in our Repo, so please feel free to go over it!
+
+# Step 4: EDA Report
+
