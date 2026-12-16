@@ -9,7 +9,8 @@ library(readxl)
 library(writexl)
 
 # Step 2: Load Player Data CSV ----
-players_Raw <- read_html("https://www.basketball-reference.com/leagues/NBA_2026_per_game.html") |>
+players_Raw <- read_html(
+  "https://www.basketball-reference.com/leagues/NBA_2026_per_game.html") |>
   html_element("#per_game_stats") |>
   html_table()
 # Step 3: Wrangle Player Data ----
@@ -39,21 +40,76 @@ players_Clean <- players_Clean |>
 players_Clean <- players_Clean |>
   mutate(
   headshot_URL = case_when(
-    Player == "Giannis Antetokounmpo" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/antetgi01.jpg",
-    Player == "Luka Dončić" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/doncilu01.jpg",
-    Player == "Nikola Jokić" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/jokicni01.jpg",
-    Player == "Jalen Johnson" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/johnsja05.jpg",
-    Player == "Shai Gilgeous-Alexander" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/gilgesh01.jpg",
-    Player == "Cade Cunningham" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/cunnica01.jpg",
-    Player == "Jaylen Brown" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/brownja02.jpg",
-    Player == "Victor Wembanyama" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/wembavi01.jpg",
-    Player == "Tyrese Maxey" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/maxeyty01.jpg",
-    Player == "Deni Avdija" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/avdijde01.jpg",
-    Player == "Joel Embiid" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/embiijo01.jpg",
-    Player == "Donovan Mitchell" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/mitchdo01.jpg",
-    Player == "Josh Giddey" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/giddejo01.jpg",
-    Player == "James Harden" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/hardeja01.jpg",
-    Player == "Jamal Murray" ~ "https://www.basketball-reference.com/req/202610140/images/headshots/murraja01.jpg",
+    Player == "Giannis Antetokounmpo" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/203507.png",
+    Player == "Luka Dončić" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1629029.png",
+    Player == "Nikola Jokić" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/203999.png",
+    Player == "Jalen Johnson" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630552.png",
+    Player == "Shai Gilgeous-Alexander" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1628983.png",
+    Player == "Cade Cunningham" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630595.png",
+    Player == "Jaylen Brown" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1627759.png",
+    Player == "Victor Wembanyama" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png",
+    Player == "Tyrese Maxey" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630178.png",
+    Player == "Deni Avdija" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630166.png",
+    Player == "Joel Embiid" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/203954.png",
+    Player == "Donovan Mitchell" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1628378.png",
+    Player == "Josh Giddey" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630581.png",
+    Player == "James Harden" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/201935.png",
+    Player == "Jamal Murray" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1627750.png",
+    Player == "Stephen Curry" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
+    Player == "Kevin Durant" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/201142.png",
+    Player == "Karl-Anthony Towns" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1626157.png",
+    Player == "Jimmy Butler" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/202710.png",
+    Player == "Devin Booker" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1626164.png",
+    Player == "LeBron James" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png",
+    Player == "Paul George" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/202331.png",
+    Player == "Kawhi Leonard" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/202695.png",
+    Player == "Zach LaVine" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/203897.png",
+    Player == "Lauri Markkanen" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1628374.png",
+    Player == "Evan Mobley" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630596.png",
+    Player == "Anthony Edwards" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630162.png",
+    Player == "Pascal Siakam" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1627783.png",
+    Player == "OG Anunoby" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1628384.png",
+    Player == "Zion Williamson" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1629627.png",
+    Player == "Darius Garland" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1629636.png",
+    Player == "Scottie Barnes" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630567.png",
+    Player == "Franz Wagner" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630532.png",
+    Player == "Michael Porter Jr." ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1629008.png",
+    Player == "Brandon Ingram" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1627742.png",
     TRUE ~ NA_character_
   )
 )
@@ -104,7 +160,8 @@ players_Season <- players_Season |>
     expected_Salary = round(expected_Salary, 0),
     salary_Diff = round(salary_Diff, 0),
     salary_Ratio = round(salary_Ratio, 2),
-    expected_Salary_Short = round((expected_Salary / 1000000),2)
+    expected_Salary_Short = round((expected_Salary / 1000000),2),
+    PRA = PTS + TRB + AST
   )
 
 players_Team <- players_Team |>
@@ -114,6 +171,7 @@ players_Team <- players_Team |>
     salary_Ratio = round(salary_Ratio, 2),
     expected_Salary_Short = round((expected_Salary / 1000000),2)
   )  
+
 # Step 10: Save Sheets ----
 write_xlsx(players_Season, "player_Full_Season.xlsx")
 write_xlsx(players_Team, "player_Main_Team.xlsx")
