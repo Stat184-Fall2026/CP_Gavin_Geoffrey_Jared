@@ -4,17 +4,17 @@ library(tidyverse)
 library(scales)
 library(ggplot2)
 
-# STEP 2: PREPARE THE DATA
+# STEP 1: PREPARE THE DATA
 
-top_10_teams <- top_10_salary_table |>
+top_10_Teams <- top_10_Salary_Table |>
   mutate(
     Salary_Number = readr::parse_number(as.character(`Average Salary`))
   )
 
-# STEP 3: BAR GRAPH
+# STEP 2: BAR GRAPH
 # Top 10 NBA Teams by Average Salary
 
-ggplot(top_10_teams,
+ggplot(top_10_Teams,
        aes(x = forcats::fct_reorder(`Team Name`, Salary_Number, .desc = TRUE),
            y = Salary_Number,
            fill = `Team Name`)) +

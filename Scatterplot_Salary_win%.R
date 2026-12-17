@@ -2,19 +2,19 @@ library(tidyverse)
 library(scales)
 library(ggrepel)
 
-top_10_salary_table |>
+top_10_Salary_Table |>
   mutate(
-    avg_sal_num = parse_number(`Average Salary`),
-    win_rate_num = parse_number(`Win %`) / 100
+    avg_Sal_Num = parse_number(`Average Salary`),
+    win_Rate_Num = parse_number(`Win %`) / 100
   ) |>
-  ggplot(aes(x = avg_sal_num, y = win_rate_num)) +
+  ggplot(aes(x = avg_Sal_Num, y = win_Rate_Num)) +
   geom_smooth(method = "lm", color = "#1E56A0", fill = "#D6E4F0", linewidth = 1.2) +
   geom_point(size = 4, color = "#1E56A0", alpha = 0.85) +
   geom_label_repel(
     aes(label = paste0(
       `Team Name`, "\n(",
-      round(win_rate_num * 100, 1), "%, $",
-      round(avg_sal_num / 1e6, 1), "M)"
+      round(win_Rate_Num * 100, 1), "%, $",
+      round(avg_Sal_Num / 1e6, 1), "M)"
     )),
     size = 2.5,
     label.padding = unit(0.15, "lines"),

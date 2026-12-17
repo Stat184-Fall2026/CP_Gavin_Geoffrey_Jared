@@ -7,6 +7,10 @@ authors:
 date: "Nov. 7, 2026"
 date-modified: now
 lang: en
+bibliography: references.bib
+nocite: |
+  @*
+csl: apa7.csl
 format: 
   pdf: 
     toc: false
@@ -41,6 +45,9 @@ library(ggrepel)
 library(patchwork)
 library(readxl)
 library(rvest)
+library(scales)
+
+tidy_Nba_Conference <- read_csv("tidy_Nba_Conference.csv")
 
 calc_Impact <- function(df, b) {
   df |>
@@ -227,7 +234,7 @@ players_Team <- players_Team |>
 
 ```
 
-## Introduction
+# Introduction
 
 The NBA collects and organizes a large amount of statistical information
 throughout every basketball season. These statistics are important because they
@@ -249,7 +256,7 @@ and other movements that cannot always be measured through traditional
 statistics. The collected information is processed and reviewed to help ensure
 that the statistics are accurate. Once the information is organized, the NBA
 distributes it through its official website, statistical databases, and other
-platforms such as Basketball Reference and espn, allowing the public to access
+platforms such as Basketball Reference and ESPN, allowing the public to access
 and analyze the data.
 
 The NBA also has a system for making sure these statistics are updated and
@@ -284,20 +291,20 @@ organizing, combining, and analyzing player salaries and performance statistics,
 we can identify patterns and determine whether spending more money on players
 necessarily leads to better results for an NBA team.
 
-## FAIR and CARE
+# FAIR and CARE
 
 Before getting started, it is important to clarify and make sure that the data
 we are using follows both the FAIR and CARE principals. For FAIR, the data we
-used is located on basketball-reference, which is a well known and trusted HUB
-for collecting and sharing basketball data and statistics. They get their
-information directly from the NBA. The data we used from ESPN is also a well
-known and a trusted source for basketball and other sports data. It is not
-clearly stated where they get their data from, however they have reporters that
-collect the information themselves, and therefore are a trust worthy source.
-Both of these provide data that can be downloaded and re-used for other
-analysis, like what we are doing in this project. After we scraped and tidied
-our data, we show and explain every step, such that anyone who wants to
-replicate it, can.
+used is located on [@bbr2026] basketball-reference, which is a well known and
+trusted HUB for collecting and sharing basketball data and statistics. They get
+their information directly from the NBA. The data we used from [@espn2026]
+ESPN, which is also a well known and a trusted source for basketball and other
+sports data. It is not clearly stated where they get their data from, however
+they have reporters that collect the information themselves, and therefore are a
+trust worthy source. Both of these provide data that can be downloaded and
+re-used for other analysis, like what we are doing in this project. After we
+scraped and tidied our data, we show and explain every step, such that anyone
+who wants to replicate it, can.
 
 Both also follow the CARE principles as well. Not only can this data be used by
 NBA Teams and analysts, it can also be used by anyone who wants to learn more
@@ -308,7 +315,7 @@ are. There is however a stipulation on whether or not the players have control
 in having their salary be publicly available data. This being said, not all of
 the CARE principles are completely being satisfied.
 
-## Case Attributes
+# Case Attributes
 
 Because we have a main goal, and two different sub goals, we have three separate
 data sets, each including their own case and case attributes. For the main goal,
@@ -322,9 +329,23 @@ minutes during the 2025-2026 season. And lastly, for our conference difference
 sub goal, our case was the conference, and our case attributes are the same as
 the previous sub goal.
 
-## Player Impact Exploration
+# Player Impact Exploration
 
-rada rada rada @tbl-impact_Table rada rada rada
+In order to examine how much a player impacts the game, we decided to use a
+combination of the three most prevalent box-score metrics, those being points,
+rebounds, and assists. We decided to use the per game version of these
+statistics in order to account for differences in games played. In order to
+create a metric that would be able to account for the differences in the
+averages and standard deviations of these, we used a function that took the
+baseline means and standard deviations from the players with 1,000+ minutes, and
+calculated the z scores for each player, before combining them to make the
+impact metric. For the calculation of the impact metric, we gave points a weight
+of 0.5, while rebounds and assists got weights of 0.25, to account for their
+smaller averages. Below, @tbl-impact_Table displays the top ten players in the
+league from last season, along with their raw stat lines and salaries. This
+shows that a combination of high scoring, rebounding, and assisting leads to the
+highest impact scores, as Nikola Jokić has a higher score than Shai
+Gilgeous-Alexander despite the latter’s higher PPG.
 
 ```{r}
 #| label: tbl-impact_Table
@@ -333,7 +354,8 @@ rada rada rada @tbl-impact_Table rada rada rada
 #| tbl-alt: "Table of ten basketball players with headshots, per-game 
 #|  statistics, impact scores, and salaries."
 
-
+# Coder: Jared
+# Co-coder: Gavin
 players_Season |>
   slice_max(impact_Score, n = 10) |>
   mutate(
@@ -354,16 +376,32 @@ players_Season |>
   )
 ```
 
-Next, check this out
+We decided to explore how a player’s impact is related to their salary. In the
+following figure @fig-top_30_Chart, the 30 highest paid players in the league
+are plotted by their salary and their impact. There is only one player who's
+salary information we didn't source from [@espn2026] that being Rayan Rupert,
+who was waived midseason. We sourced his salary information from
+[@salaryswish2026] SalarySwish. It is notable that players are capable of over
+and under performing based on their salary, even if they have a strong impact.
+All the players in the top 30 have positive impacts, but this ranges greatly, as
+the highest paid player in the league, Stephen Curry, has a lower impact than
+James Harden, who is in the low 20s. We can observe that a player’s salary can
+give an idea of their impact, but it is not a reliable indicator. Interestingly,
+two players from the Denver Nuggets, Nikola Jokić and Jamal Murray, had an above
+average impact, while two players from the Golden State Warriors, Stephen Curry
+and Jimmy Butler, were below average in impact.
 
 ```{r}
 #| label: fig-top_30_Chart
-#| tbl-cap: "Salary against Impact of Top 30 Highest Paid Players 2025-26"
-#| tbl-alt: "Scatter plot of salary against impact score for 30 NBA players, 
+#| fig-cap: "Salary against Impact of Top 30 Highest Paid Players 2025-26"
+#| fig-alt: "Scatter plot of salary against impact score for 30 NBA players, 
 #|  with average lines dividing the chart into four labeled salary-and-impact 
 #|  regions."
 #| fig-width: 7
 #| fig-height: 5
+
+# Coder: Jared
+# Co-Coder: Gavin
 
 salary_Top_30 <- players_Season |>
   slice_max(salary, n = 30)
@@ -406,10 +444,14 @@ ggplot(
     title = "Player Impact vs. Salary",
     subtitle = "Top Thirty Players by Salary | Minimum 1,000 Minutes Played"
   ) +
-  annotate("text", x = mean_Salary - 6, y = mean_Impact + 1, label = "Underpaid", color = "#999999") +
-  annotate("text", x = mean_Salary + 10, y = mean_Impact + 1, label = "More Salary & More Impact", color = "#999999") +
-  annotate("text", x = mean_Salary - 4, y = mean_Impact - 0.9, label = "Less Salary & Less Impact", color = "#999999") +
-  annotate("text", x = mean_Salary + 10, y = mean_Impact - 1, label = "Overpaid", color = "#999999") +
+  annotate("text", x = mean_Salary - 6, y = mean_Impact + 1,
+           label = "Underpaid", color = "#999999") +
+  annotate("text", x = mean_Salary + 10, y = mean_Impact + 1,
+           label = "More Salary & More Impact", color = "#999999") +
+  annotate("text", x = mean_Salary - 4, y = mean_Impact - 0.9,
+           label = "Less Salary & Less Impact", color = "#999999") +
+  annotate("text", x = mean_Salary + 10, y = mean_Impact - 1,
+           label = "Overpaid", color = "#999999") +
   annotate(
     "text",
     x = mean_Salary,
@@ -434,23 +476,39 @@ ggplot(
 
 ```
 
+This idea is explored further in the following chart, @fig-contract_Surplus.
+Here, we can see the 15 players who are most above and below their actual
+contracts in terms of impact. We used a linear regression model with impact as
+the explanatory variable and salary as the response variable to create expected
+salary, which is the subject of @fig-contract_Surplus. We can see that Keyonte
+George was the player who most exceeded their salary last year, whilst Paul
+George was the player who most under performed. It is noticeable that most of
+the underpaid players are top young players like Victor Wembanyama, who are
+still on their rookie contracts, whilst most of the overpaid players are aging
+stars on massive contracts, like LeBron James. Interestingly, Russell Westbrook,
+who was 37 years old, is the only player above 30 who massively exceeded their
+salary.
+
 ```{r}
 #| label: fig-contract_Surplus
-#| tbl-cap: "Top 15 Most Underpaid and Overpaid NBA Players 2025-26"
-#| tbl-alt: "Horizontal chart of NBA salary surplus and deficit for 2025–26:
+#| fig-cap: "Top 15 Most Underpaid and Overpaid NBA Players 2025-26"
+#| fig-alt: "Horizontal chart of NBA salary surplus and deficit for 2025–26:
 #|  15 underpaid players are shown in green to the right of zero,
 #|   and 15 overpaid players in magenta to the left."
 #| fig-pos: H
 #| fig-width: 7
 #| fig-height: 5   
 
+#Coder: Jared
+#Co-coder: Gavin
 salary_outliers <- bind_rows(
   players_Season |> slice_max(salary_Diff, n = 15),
   players_Season |> slice_min(salary_Diff, n = 15)
 ) |>
   mutate(
     diff_Short = salary_Diff / 1000000,
-    status = if_else(diff_Short >= 0, "Underpaid (Surplus)", "Overpaid (Deficit)"),
+    status = if_else(diff_Short >= 0, "Underpaid (Surplus)",
+                     "Overpaid (Deficit)"),
     Player = fct_reorder(Player, diff_Short)
   )
 # Step 5: Create Salary Dot plot ----
@@ -462,32 +520,268 @@ ggplot(salary_outliers, aes(x = diff_Short, y = Player, color = status)) +
                   yend = Player), 
     linewidth = 0.8, alpha = 0.7) +
   geom_point(size = 3) +
-  scale_color_manual(values = c("Underpaid (Surplus)" = "#99CC00", "Overpaid (Deficit)" = "#BC204B")) +
+  scale_color_manual(values = c("Underpaid (Surplus)" = "#99CC00",
+                                "Overpaid (Deficit)" = "#BC204B")) +
   labs(
     x = "Expected Salary - Actual Salary (Millions USD)",
     y = NULL,
     color = NULL,
     title = "NBA Contract Surplus & Deficit (2025–26)",
-    subtitle = "Top 15 Most Underpaid vs. Top 15 Most Overpaid Players | Minimum 1,000 Minutes"
+    subtitle = "Top 15 Most Underpaid vs. 
+    Top 15 Most Overpaid Players | Minimum 1,000 Minutes"
   ) +
   theme_bw() +
   theme(legend.position = "bottom")
 ```
 
-@fig-top_30_Chart shows
-@fig-contract_Surplus shows
+This exploration shows that there is information to be learned about a player’s
+salary from their impact and vice-versa, and it revealed information that we did
+not know in the beginning of the project, which is that veterans on large
+contracts are underproducing in comparison to strong rookies.
 
-## Team Success Exploration
+# Team Success Exploration
 
+In this section, we are going to explore the relationship between the highest
+average paying team and their win percentage.
 
-## Conference Differences Exploration
+```{r}
+#| label: tbl-top_10_Salary_Table
+#| tbl-cap: "Top 10 Teams with the highest total Salaries'"
+#| tbl-pos: H
+#| tbl-alt: "Table of ten teams with average salary per player and the teams win percentage"
 
-Our last sub goal, is to see if there is a difference between the average win
+#Coder: Gavin
+#Co-coder: Geoff
+
+top_10_Salary_Table <- tidy_Nba_Conference |>
+  #Step 1A: Arrange by average salary
+  arrange(desc(avg_Salary)) |>
+  #Step1B: Only want top 10
+  slice_head(n = 10) |>
+  #Step 1C: Add aesthetics
+  mutate(
+    `Average Salary` = paste0("$", format(round(avg_Salary, 0),
+                                          big.mark = ",")),
+    `Win %` = paste0(round(win_Percentage, 1), "%")
+  ) |>
+  #Step 1D: Choose columns
+  select(
+    `Team Name` = Team,
+    `Average Salary`,
+    `Win %`
+  )
+
+kable(
+  top_10_Salary_Table,
+  caption = "Top 10 NBA Teams by Average Salary",
+  align = c("l", "c", "r", "r")
+)
+
+```
+
+As you can see looking at @tbl-top_10_Salary_Table, we have the top 10 highest
+paying teams on average per rotation player. We will be exploring this data
+further in the figures below.
+
+```{r}
+#| label: fig-top_10_Teams_Boxplot
+#| fig-cap: "Top 10 average salary Team Boxplot"
+#| fig-alt: "From left to right, boxplot showing the highest average 
+#|  paying Team."
+#| fig-pos: H
+#| fig-width: 7
+#| fig-height: 5   
+
+#Coder: Gavin
+#Co-coder: Geoffrey
+
+# STEP 1: PREPARE THE DATA
+
+top_10_Teams <- top_10_Salary_Table |>
+  mutate(
+    Salary_Number = readr::parse_number(as.character(`Average Salary`))
+  )
+
+# STEP 2: BAR GRAPH
+# Top 10 NBA Teams by Average Salary
+
+ggplot(top_10_Teams,
+       aes(x = forcats::fct_reorder(`Team Name`, Salary_Number, .desc = TRUE),
+           y = Salary_Number,
+           fill = `Team Name`)) +
+  
+  geom_col(width = 0.7) +
+  
+  geom_text(
+    aes(label = scales::dollar(Salary_Number)),
+    vjust = -0.5,
+    size = 3
+  ) +
+  
+  scale_fill_brewer(palette = "Paired") +
+  
+  scale_y_continuous(
+    labels = scales::dollar_format(),
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  
+  labs(
+    title = "Top 10 NBA Teams by Average Salary",
+    subtitle = "Comparing average salaries across the top 10 teams",
+    x = "NBA Team",
+    y = "Average Salary"
+  ) +
+  
+  theme_minimal(base_size = 13) +
+  
+  theme(
+    plot.title = element_text(face = "bold", size = 17),
+    plot.subtitle = element_text(color = "gray40"),
+    axis.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "none",
+    panel.grid.minor = element_blank()
+  )
+
+```
+
+Looking at @fig-top_10_Teams_Boxplot, we can see that MIN has the highest
+average salary by close to 3 million USD. Another thing that is interesting to
+see is the variance in the average salary. DEN, TOR, CLE, and SAS are all within
+about 1 million USD of each other, meanwhile NYK, ORL, PHI, HOU, and LAL are all
+within about 2 million USD of each other. The only real outlier here is MIN.
+After seeing this, we can take a look at @fig-top_10_Teams_Boxplot, and see how
+the win percentages compare to the average salary.
+
+```{r}
+#| label: fig-top_10_Teams_Scatterplot
+#| fig-cap: "Top 10 average paying Team vs win percentage "
+#| fig-alt: "From left to right, scatterplot showing win percentage on the 
+#|  y-axis vs average payed salary on the y-axis."
+#| fig-pos: H
+#| fig-width: 7
+#| fig-height: 5   
+
+#Coder: Gavin
+#Co-coder: Geoffrey
+
+top_10_Salary_Table |>
+  mutate(
+    avg_Sal_Num = parse_number(`Average Salary`),
+    win_Rate_Num = parse_number(`Win %`) / 100
+  ) |>
+  ggplot(aes(x = avg_Sal_Num, y = win_Rate_Num)) +
+  geom_smooth(method = "lm", color = "#1E56A0", fill = "#D6E4F0",
+              linewidth = 1.2) +
+  geom_point(size = 4, color = "#1E56A0", alpha = 0.85) +
+  geom_label_repel(
+    aes(label = paste0(
+      `Team Name`, "\n(",
+      round(win_Rate_Num * 100, 1), "%, $",
+      round(avg_Sal_Num / 1e6, 1), "M)"
+    )),
+    size = 2.5,
+    label.padding = unit(0.15, "lines"),
+    label.r = unit(0.1, "lines"),
+    box.padding = 0.25,
+    point.padding = 0.2,
+    segment.color = "grey60"
+  ) +
+  scale_x_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    expand = expansion(mult = 0.1)
+  ) +
+  scale_y_continuous(
+    labels = label_percent(accuracy = 1),
+    expand = expansion(mult = 0.1)
+  ) +
+  labs(
+    title = "Top 10 NBA Teams by Average Salary vs. Win Percentage",
+    subtitle = "STAT 184: Data Computing • Analysis of Top 10 Highest 
+    Average Salaries",
+    x = "Average Salary (USD, Millions)",
+    y = "Win Percentage (Win %)",
+    caption = "Data: tidy_Nba_Conference.csv | STAT 184 Final Project"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 15),
+    plot.subtitle = element_text(color = "grey30", margin = margin(b = 15)),
+    plot.caption = element_text(color = "grey50", size = 9,
+                                margin = margin(t = 12)),
+    panel.grid.minor = element_blank(),
+    axis.title = element_text(face = "bold")
+  )
+
+```
+
+As we can see, the teams are kind of all over the place. It appears that there
+is a downward trend, where spending more money causes the win percentage of the
+team to go down, but I believe this to not be the case. Because SAS has such a
+high win percentage compared to their average paying player, they are an
+outlier. Other interesting things to note are that LAL, HOU, and PHI all have
+similar average salary, but have very varying win percentages. Same can be said
+about DEN, CLE, and TOR.
+
+In conclusion, we can not make any conclusions based off win percentage and
+average paying salary per team. Due to more confounding variables that we did
+not include in our data, it would require deeper analysis to find out more.
+However, we did learn that the average salary for rotational player seems to not
+play a role in average win percentage.
+
+# Conference Differences Exploration
+
+Our last sub goal is to see if there is a difference between the average win
 rates of the Eastern and Western Conference, as well as if there is a difference
-between the average salary of a Eastern conference player and a Western
-Conference player. Looking at @tbl-conference_Statistics we can see the average
-win percentage per conference, the standard
+between the average salary of an Eastern conference player and a Western
+Conference player.
 
+```{r}
+#| label: fig-box_Whisker_Plot
+#| fig-cap: "Win Percentage by Conference  "
+#| fig-alt: "Two Box and Whisker Plots showing win percentages by conference"
+#| fig-pos: H
+#| fig-width: 7
+#| fig-height: 5   
+
+#Coder: Geoffrey
+#Co-coder: Jared
+
+# Step 3: Create box and whisker plot
+ggplot(
+  tidy_Nba_Conference,
+  aes(
+    x = Conference,
+    y = win_Percentage,
+    fill = Conference
+  )
+) +
+  geom_boxplot() + 
+  labs(
+    x = "Conference",
+    y = "Win Percentage",
+    fill = "Conference",
+    title = "Win Percentages by Conference"
+  ) +
+  scale_fill_manual(values = c("Eastern" = "blue", "Western" = "red")) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+```
+
+Looking at @fig-box_Whisker_Plot, we can see that the bottom 25% of teams in the
+Eastern Conference are more spread out in win percentage, compared to the bottom
+25% of teams in the Western Conference. We can also see that the lowest win
+percentage team comes from the Eastern Conference, while the highest win
+percentage team comes from the Western Conference. Another thing to note is that
+the median for the Eastern Conference is larger than the median of the Western
+Conference. The variation in the win percentage for the top performing teams in
+the Eastern Conference is a lot closer together when being compared to the
+Western Conference. With that being said, it appears that the Western Conference
+has a bit more variability for win percentage compared to the Eastern
+Conference. Lets look at @tbl-conference_Statistics to see the exact averages
+and get more information of the salaries per player in their corresponding
+conferences.
 
 ```{r}
 #| label: tbl-conference_Statistics
@@ -496,10 +790,10 @@ win percentage per conference, the standard
 #| tbl-alt: "Here is a table with basic statistics that describe the win 
 #|  percentage and salary based on conference."
 
+#Coder: Geoffrey
+#Co-coder: Jared
 
-#Step 1: Load data
-tidy_Nba_Conference <- read_csv("tidy_Nba_Conference.csv")
-#Step 2: Create Statistics for table
+#Step 1: Create Statistics for table
 conference_Stats <- tidy_Nba_Conference |>
   group_by(Conference) |>
   summarise(
@@ -508,19 +802,19 @@ conference_Stats <- tidy_Nba_Conference |>
     mean_Salary = mean(avg_Salary),
     sd_Salary = sd(avg_Salary)
   )
-#Step 3: Change values to be rounded
+#Step 2: Change values to be rounded
 conference_Stats |>
   mutate(
     across(c(mean_Win, sd_Win), ~ round(.x, 2)),
     across(c(mean_Salary, sd_Salary), ~ round(.x / 1e6, 2))
   ) |>
-  #Step 4: Create Table
+  #Step 3: Create Table
   kable(
     col.names = c("Conference", "Average Win %", "SD Win %",
                   "Average Salary ($M)", "SD Salary ($M)"),
     caption = "Win Percentage and Average Salary by Conference"
   ) |>
-  #Step 4A: Options to make table look better
+  #Step 3A: Options to make table look better
   kable_classic(
     font_size = 8
   ) |>
@@ -530,7 +824,40 @@ conference_Stats |>
 
 ```
 
-## Closing Thoughts
+As you can see, the average win percentage of the Eastern Conference is lower
+than the average win percentage of the Western Conference. The variability of
+the win percentages however is smaller for the Eastern Conference compared to
+the Western Conference, just like we saw in @fig-box_Whisker_Plot. Looking at
+the average salaries, it is interesting to note that on average an Eastern
+Conference player is paid \$130,000 more than a Western Conference player.
+However, the variability in the salary is higher for the Western Conference.
+
+With all of this in mind, it is hard to say for sure if there is much of a
+difference between win percentage of the two conferences. We do know that there
+is a difference in the median win percentages of the two conferences. In terms
+of average salaries between the two conferences, we also can not say for sure if
+there is a difference between the two conferences, however it was interesting to
+see that the variability is higher in the Western Conference.
+
+# Closing Thoughts
+
+We conducted our analysis on the relationship between player salaries, their
+performance, their teams’ performance, and the two conferences. In the end, we
+came across mixed results. It seems that a player’s salary and their impact are
+decently correlated, though there are major outliers, mostly due to age, as seen
+in @fig-contract_Surplus. When it comes to teams, we found that there is little
+correlation between a team’s average salary of their rotation players and their
+winning percentage on the court. This likely stems from other confounding
+variables that we did not explore. Additionally, the two conferences seem mostly
+matched in both average salary and winning percentage, with minor differences.
+In summation, we cannot make any assertions that a teams’ average rotational
+salary correlates to their success.
+
+# References
+
+``` {#refs}
+
+```
 
 {{< pagebreak >}} \# Code Appendix
 
