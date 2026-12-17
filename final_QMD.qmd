@@ -1,6 +1,6 @@
 ---
 title: "Final Project Basketball Analysis"
-author: 
+authors: 
   - Jared Stoddart
   - Geoffrey Sauk 
   - Gavin Reinhert
