@@ -10,20 +10,23 @@ library(ggimage)
 
 #Step 2: Make Top Player Table ----
 players_Season |>
-  filter(!is.na(headshot_URL)) |>
   slice_max(impact_Score, n = 10) |>
   mutate(
-    Photo = paste0('<img src="', headshot_URL, '" height="50">'),
     salary = scales::dollar(salary)
   ) |>
-  select(Player, Photo, PTS, TRB, AST, impact_Score, salary) |>
+  select(Player, Team, PTS, TRB, AST, impact_Score, salary) |>
   kable(
-    format = "html",
-    escape = FALSE,
-    col.names = c("Player", "", "PPG", "RPG", "APG", "Impact", "Salary"),
-    align = "clccccc"
+    digits = 2,
+    col.names = c("Player", "Team", "PPG", "RPG", "APG", "Impact", "Salary"),
+    format.args = list(big.mark = ","),
+    align = "lcccccc",
+    format = "latex"
   ) |>
-  kable_classic(font_size = 17, lightable_options = "striped")
+  kable_classic(font_size = 10, lightable_options = "striped") |>
+  kable_styling(
+    font_size = 10,
+    latex_options = c("striped", "hold_position")
+  )
 
 # Step 3: Make Top 30 Data Frame & Means ----
 salary_Top_30 <- players_Season |>
@@ -121,4 +124,4 @@ ggplot(salary_outliers, aes(x = diff_Short, y = Player, color = status)) +
     subtitle = "Top 15 Most Underpaid vs. Top 15 Most Overpaid Players | Minimum 1,000 Minutes"
   ) +
   theme_bw() +
-  theme(legend.position = "top")
+  theme(legend.position = "bottom")

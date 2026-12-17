@@ -1,9 +1,9 @@
 ---
 title: "Final Project Basketball Analysis"
 authors: 
-    Jared Stoddart
-    Geoffrey Sauk 
-    Gavin Reinhert
+  - Jared Stoddart
+  - Geoffrey Sauk 
+  - Gavin Reinhert
 date: "Nov. 7, 2026"
 date-modified: now
 lang: en
@@ -39,6 +39,191 @@ library(kableExtra)
 library(ggimage)
 library(ggrepel)
 library(patchwork)
+library(readxl)
+library(rvest)
+
+calc_Impact <- function(df, b) {
+  df |>
+    mutate(
+      z_PTS = (PTS - b$m_PTS) / b$s_PTS,
+      z_TRB = (TRB - b$m_TRB) / b$s_TRB,
+      z_AST = (AST - b$m_AST) / b$s_AST,
+      impact_Score = (0.50 * z_PTS) + (0.25 * z_TRB) + (0.25 * z_AST)
+    )
+}
+
+add_Expected_Salary <- function(df, model) {
+  df |>
+    mutate(
+      expected_Salary = predict(model, newdata = df),
+      salary_Diff = expected_Salary - salary,
+      salary_Ratio = expected_Salary / salary
+    )
+}
+
+# Step 1: Load Player Data CSV ----
+players_Raw <- read_html(
+  "https://www.basketball-reference.com/leagues/NBA_2026_per_game.html") |>
+  html_element("#per_game_stats") |>
+  html_table()
+# Step 2: Wrangle Player Data ----
+players_Clean <- players_Raw |>
+  filter(Rk != "Rk", Player != "League Average") |>
+  select(Rk, Player, PTS, TRB, AST, Age, Team, Pos, G, GS, MP) |>
+  mutate(
+    across(c(Rk, PTS, TRB, AST, Age, G, GS, MP), as.numeric),
+    Total_MP = G * MP
+  ) |>
+  filter(Total_MP >= 1000)
+# Step 3: Load and Wrangle Salary Data ----
+salary_Clean <- read_xlsx("nba_Salary.xlsx") |>
+  separate_wider_delim(
+    cols = name,
+    delim = ",",
+    names = c("Player", "delete"),
+    too_few = "align_start",
+    too_many = "merge"
+  ) |>
+  mutate(Player = str_squish(Player)) |>
+  select(!c(delete, Rk))
+# Step 4: Join Both Data Frames ----
+players_Clean <- players_Clean |>
+  left_join(salary_Clean, by = "Player")
+# Step 5: Add Top Player Headshots ----
+players_Clean <- players_Clean |>
+  mutate(
+  headshot_URL = case_when(
+    Player == "Giannis Antetokounmpo" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/203507.png",
+    Player == "Luka Dončić" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1629029.png",
+    Player == "Nikola Jokić" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/203999.png",
+    Player == "Jalen Johnson" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630552.png",
+    Player == "Shai Gilgeous-Alexander" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1628983.png",
+    Player == "Cade Cunningham" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630595.png",
+    Player == "Jaylen Brown" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1627759.png",
+    Player == "Victor Wembanyama" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png",
+    Player == "Tyrese Maxey" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630178.png",
+    Player == "Deni Avdija" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630166.png",
+    Player == "Joel Embiid" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/203954.png",
+    Player == "Donovan Mitchell" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1628378.png",
+    Player == "Josh Giddey" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630581.png",
+    Player == "James Harden" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/201935.png",
+    Player == "Jamal Murray" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1627750.png",
+    Player == "Stephen Curry" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
+    Player == "Kevin Durant" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/201142.png",
+    Player == "Karl-Anthony Towns" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1626157.png",
+    Player == "Jimmy Butler" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/202710.png",
+    Player == "Devin Booker" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1626164.png",
+    Player == "LeBron James" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png",
+    Player == "Paul George" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/202331.png",
+    Player == "Kawhi Leonard" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/202695.png",
+    Player == "Zach LaVine" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/203897.png",
+    Player == "Lauri Markkanen" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1628374.png",
+    Player == "Evan Mobley" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630596.png",
+    Player == "Anthony Edwards" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630162.png",
+    Player == "Pascal Siakam" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1627783.png",
+    Player == "OG Anunoby" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1628384.png",
+    Player == "Zion Williamson" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1629627.png",
+    Player == "Darius Garland" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1629636.png",
+    Player == "Scottie Barnes" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630567.png",
+    Player == "Franz Wagner" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1630532.png",
+    Player == "Michael Porter Jr." ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1629008.png",
+    Player == "Brandon Ingram" ~ 
+      "https://cdn.nba.com/headshots/nba/latest/1040x760/1627742.png",
+    TRUE ~ NA_character_
+  )
+)
+# Step 5: Split into Individual and Team Frames ----
+players_Season <- players_Clean |>
+  distinct(Rk, .keep_all = TRUE) |>
+  select(Player, PTS, TRB, AST, Pos, salary, headshot_URL, Team)
+
+players_Team <- players_Clean |>
+  filter(!str_detect(Team, "TM"), Total_MP > 1000) |>
+  select(Player, PTS, TRB, AST, Pos, salary, Team, headshot_URL)
+# Step 6: Make Baseline for Performance Score Making ----
+baseline <- players_Season |>
+  summarise(
+    m_PTS = mean(PTS, na.rm = TRUE), s_PTS = sd(PTS, na.rm = TRUE),
+    m_TRB = mean(TRB, na.rm = TRUE), s_TRB = sd(TRB, na.rm = TRUE),
+    m_AST = mean(AST, na.rm = TRUE), s_AST = sd(AST, na.rm = TRUE)
+  )
+# Step 7: Apply Function to calculate Value ----
+players_Season <- calc_Impact(players_Season, baseline)
+players_Team <- calc_Impact(players_Team, baseline)
+# Step 8: Clean Up Data Frames ----
+players_Season <- players_Season |>
+  mutate(
+    z_PTS = round(z_PTS, 2),
+    z_TRB = round(z_TRB, 2),
+    z_AST = round(z_AST, 2),
+    impact_Score = round(impact_Score, 2),
+    salary_Short = round((salary / 1000000), 2)
+  )
+
+players_Team <- players_Team |>
+  mutate(
+    z_PTS = round(z_PTS, 2),
+    z_TRB = round(z_TRB, 2),
+    z_AST = round(z_AST, 2),
+    impact_Score = round(impact_Score, 2),
+    salary_Short = round((salary / 1000000), 2)
+  )
+# Step 9: Add Expected Salary ----
+salary_model <- lm(salary ~ impact_Score, data = players_Season)
+
+players_Season <- add_Expected_Salary(players_Season, salary_model)
+players_Team <- add_Expected_Salary(players_Team, salary_model)
+
+players_Season <- players_Season |>
+  mutate(
+    expected_Salary = round(expected_Salary, 0),
+    salary_Diff = round(salary_Diff, 0),
+    salary_Ratio = round(salary_Ratio, 2),
+    expected_Salary_Short = round((expected_Salary / 1000000),2),
+    PRA = PTS + TRB + AST
+  )
+
+players_Team <- players_Team |>
+  mutate(
+    expected_Salary = round(expected_Salary, 0),
+    salary_Diff = round(salary_Diff, 0),
+    salary_Ratio = round(salary_Ratio, 2),
+    expected_Salary_Short = round((expected_Salary / 1000000),2)
+  )  
 
 ```
 
@@ -125,22 +310,192 @@ the CARE principles are completely being satisfied.
 
 ## Case Attributes
 
-Because we have a main goal, and two different sub goals, we have three separate data sets, each including their own case and case attributes. For the main goal, where our case is the individual player, the case attributes we used are average points per game, average rebounds per game, average assists per game, and salary. All other case attributes used (impact score), can be derived from these 4 attributes. For our sub goal of exploring team success, our case are the teams, and our case attributes are win percentage and average salary per rotational player. Rotational player is any player that played more than 1,000 minutes during the 2025-2026 season. And lastly, for our conference difference sub goal, our case was the conference, and our case attributes are the same as the previous sub goal. 
+Because we have a main goal, and two different sub goals, we have three separate
+data sets, each including their own case and case attributes. For the main goal,
+where our case is the individual player, the case attributes we used are average
+points per game, average rebounds per game, average assists per game, and
+salary. All other case attributes used (impact score), can be derived from these
+4 attributes. For our sub goal of exploring team success, our case are the
+teams, and our case attributes are win percentage and average salary per
+rotational player. A rotational player is any player that played more than 1,000
+minutes during the 2025-2026 season. And lastly, for our conference difference
+sub goal, our case was the conference, and our case attributes are the same as
+the previous sub goal.
 
 ## Player Impact Exploration
 
+rada rada rada @tbl-impact_Table rada rada rada
+
+```{r}
+#| label: tbl-impact_Table
+#| tbl-cap: "Top 10 Players by 'Impact Score'"
+#| tbl-pos: H
+#| tbl-alt: "Table of ten basketball players with headshots, per-game 
+#|  statistics, impact scores, and salaries."
+
+
+players_Season |>
+  slice_max(impact_Score, n = 10) |>
+  mutate(
+    salary = scales::dollar(salary)
+  ) |>
+  select(Player, Team, PTS, TRB, AST, impact_Score, salary) |>
+  kable(
+    digits = 2,
+    col.names = c("Player", "Team", "PPG", "RPG", "APG", "Impact", "Salary"),
+    format.args = list(big.mark = ","),
+    align = "lcccccc",
+    format = "latex"
+  ) |>
+  kable_classic(font_size = 10, lightable_options = "striped") |>
+  kable_styling(
+    font_size = 10,
+    latex_options = c("striped", "hold_position")
+  )
+```
+
+Next, check this out
+
+```{r}
+#| label: fig-top_30_Chart
+#| tbl-cap: "Salary against Impact of Top 30 Highest Paid Players 2025-26"
+#| tbl-alt: "Scatter plot of salary against impact score for 30 NBA players, 
+#|  with average lines dividing the chart into four labeled salary-and-impact 
+#|  regions."
+#| fig-width: 7
+#| fig-height: 5
+
+salary_Top_30 <- players_Season |>
+  slice_max(salary, n = 30)
+
+mean_Salary <- mean(salary_Top_30$salary_Short)
+mean_Impact <- mean(salary_Top_30$impact_Score)
+# Step 4: Make Scatterplot ----
+ggplot(
+  data = salary_Top_30,
+  mapping = aes(
+    x = salary_Short,
+    y = impact_Score
+  )
+) +
+  geom_vline(xintercept = mean_Salary, alpha = 0.5) +
+  geom_hline(yintercept = mean_Impact, alpha = 0.5) +
+  geom_image(
+    mapping = aes(image = headshot_URL),
+    size = 0.065,
+    asp = 1.4,
+    use_cache = TRUE
+  ) +
+  geom_text_repel(
+    mapping = aes(label = word(Player, start = 2, end = -1)),
+    size = 3,
+    fontface = "bold",
+    bg.color = "white",
+    bg.r = 0.12,
+    box.padding = 0.6,
+    point.padding = 0.75,
+    force = 3,
+    min.segment.length = 0,
+    segment.color = "gray50",
+    max.overlaps = Inf,
+    seed = 42
+  ) +
+  labs(
+    x = "Player Salary (Millions USD)",
+    y = "Player Impact Score",
+    title = "Player Impact vs. Salary",
+    subtitle = "Top Thirty Players by Salary | Minimum 1,000 Minutes Played"
+  ) +
+  annotate("text", x = mean_Salary - 6, y = mean_Impact + 1, label = "Underpaid", color = "#999999") +
+  annotate("text", x = mean_Salary + 10, y = mean_Impact + 1, label = "More Salary & More Impact", color = "#999999") +
+  annotate("text", x = mean_Salary - 4, y = mean_Impact - 0.9, label = "Less Salary & Less Impact", color = "#999999") +
+  annotate("text", x = mean_Salary + 10, y = mean_Impact - 1, label = "Overpaid", color = "#999999") +
+  annotate(
+    "text",
+    x = mean_Salary,
+    y = Inf,
+    label = paste0("Avg: $", round(mean_Salary, 2), "M"),
+    angle = 90,
+    vjust = -0.6,
+    hjust = 1.1,
+    color = "#999999"
+  ) +
+  annotate(
+    "text",
+    x = Inf,
+    y = mean_Impact,
+    label = paste0("Avg: ", round(mean_Impact, 2)),
+    hjust = 1.1,
+    vjust = -0.6,
+    color = "#999999"
+  ) +
+  theme_bw() +
+  theme(legend.position = "none")
+
+```
+
+```{r}
+#| label: fig-contract_Surplus
+#| tbl-cap: "Top 15 Most Underpaid and Overpaid NBA Players 2025-26"
+#| tbl-alt: "Horizontal chart of NBA salary surplus and deficit for 2025–26:
+#|  15 underpaid players are shown in green to the right of zero,
+#|   and 15 overpaid players in magenta to the left."
+#| fig-pos: H
+#| fig-width: 7
+#| fig-height: 5   
+
+salary_outliers <- bind_rows(
+  players_Season |> slice_max(salary_Diff, n = 15),
+  players_Season |> slice_min(salary_Diff, n = 15)
+) |>
+  mutate(
+    diff_Short = salary_Diff / 1000000,
+    status = if_else(diff_Short >= 0, "Underpaid (Surplus)", "Overpaid (Deficit)"),
+    Player = fct_reorder(Player, diff_Short)
+  )
+# Step 5: Create Salary Dot plot ----
+ggplot(salary_outliers, aes(x = diff_Short, y = Player, color = status)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "gray40") +
+  geom_segment(
+    mapping = aes(x = 0, 
+                  xend = diff_Short, 
+                  yend = Player), 
+    linewidth = 0.8, alpha = 0.7) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c("Underpaid (Surplus)" = "#99CC00", "Overpaid (Deficit)" = "#BC204B")) +
+  labs(
+    x = "Expected Salary - Actual Salary (Millions USD)",
+    y = NULL,
+    color = NULL,
+    title = "NBA Contract Surplus & Deficit (2025–26)",
+    subtitle = "Top 15 Most Underpaid vs. Top 15 Most Overpaid Players | Minimum 1,000 Minutes"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+@fig-top_30_Chart shows
+@fig-contract_Surplus shows
+
 ## Team Success Exploration
 
-## Conference Difference Exploration
 
-Our last sub goal, is to see if there is a difference between the average win rates of the Eastern and Western Conference, as well as if there is a difference between the average salary of a Eastern conference player and a Western Conference player. Looking at @tbl-conference_Statistics we can see the average win percentage per conference, the standard
+## Conference Differences Exploration
+
+Our last sub goal, is to see if there is a difference between the average win
+rates of the Eastern and Western Conference, as well as if there is a difference
+between the average salary of a Eastern conference player and a Western
+Conference player. Looking at @tbl-conference_Statistics we can see the average
+win percentage per conference, the standard
+
 
 ```{r}
 #| label: tbl-conference_Statistics
 #| tbl-cap: "Win Percentage and Average Salary by Conference"
 #| tbl-pos: H
-#| lst-label: lst-table3
-#| tbl-alt: "Here is a table with basic statistics that describe the win percentage and salary based on conference."
+#| tbl-alt: "Here is a table with basic statistics that describe the win 
+#|  percentage and salary based on conference."
+
 
 #Step 1: Load data
 tidy_Nba_Conference <- read_csv("tidy_Nba_Conference.csv")

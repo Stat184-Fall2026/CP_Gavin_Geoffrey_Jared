@@ -116,7 +116,7 @@ players_Clean <- players_Clean |>
 # Step 6: Split into Individual and Team Frames ----
 players_Season <- players_Clean |>
   distinct(Rk, .keep_all = TRUE) |>
-  select(Player, PTS, TRB, AST, Pos, salary, headshot_URL)
+  select(Player, PTS, TRB, AST, Pos, salary, headshot_URL, Team)
 
 players_Team <- players_Clean |>
   filter(!str_detect(Team, "TM"), Total_MP > 1000) |>
