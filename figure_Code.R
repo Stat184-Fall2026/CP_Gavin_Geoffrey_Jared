@@ -93,4 +93,29 @@ ggplot(
   ) +
   theme_bw() +
   theme(legend.position = "none")
-  
+
+# Step 4: Wrangle Salary Code ----
+salary_outliers <- bind_rows(
+  players_Season |> slice_max(salary_Diff, n = 15),
+  players_Season |> slice_min(salary_Diff, n = 15)
+) |>
+  mutate(
+    diff_Short = salary_Diff / 1000000,
+    status = if_else(diff_Short >= 0, "Underpaid (Surplus)", "Overpaid (Deficit)"),
+    Player = fct_reorder(Player, diff_Short)
+  )
+# Step 5: Create Salary Dot plot ----
+ggplot(salary_outliers, aes(x = diff_Short, y = Player, color = status)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "gray40") +
+  geom_segment(aes(x = 0, xend = diff_Short, yend = Player), linewidth = 0.8, alpha = 0.7) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c("Underpaid (Surplus)" = "#3EA39E", "Overpaid (Deficit)" = "#BC204B")) +
+  labs(
+    x = "Expected Salary - Actual Salary (Millions USD)",
+    y = NULL,
+    color = NULL,
+    title = "NBA Contract Surplus & Deficit (2025–26)",
+    subtitle = "Top 15 Most Underpaid vs. Top 15 Most Overpaid Players | Minimum 1,000 Minutes"
+  ) +
+  theme_bw() +
+  theme(legend.position = "top")
