@@ -6,9 +6,11 @@ library(readr)
 library(knitr)
 library(kableExtra)
 
+# Step 2: Load data
 tidy_Nba_Conference <- read_csv("tidy_Nba_Conference.csv")
 View(tidy_Nba_Conference)
 
+# Step 3: Create statistics
 conference_Stats <- tidy_Nba_Conference |>
   group_by(Conference) |>
   summarise(
@@ -17,8 +19,7 @@ conference_Stats <- tidy_Nba_Conference |>
     mean_Salary = mean(avg_Salary),
     sd_Salary = sd(avg_Salary)
   )
-
-# Readable table: win % to 2 decimals, salaries in millions of dollars
+# Step 4: Create Table
 conference_Stats |>
   mutate(
     across(c(mean_Win, sd_Win), ~ round(.x, 2)),
@@ -36,7 +37,7 @@ conference_Stats |>
   row_spec(1, background = "#1D428A", color = "white") |> 
   row_spec(2, background = "#C8102E", color = "white") 
 
-
+# Step 5: Create boxplot
 ggplot(
   tidy_Nba_Conference,
   aes(
@@ -55,4 +56,5 @@ ggplot(
   scale_fill_manual(values = c("Eastern" = "blue", "Western" = "red")) +
   theme_minimal() +
   theme(legend.position = "none")
+# Step 6: Save box-plot
 ggsave("win_Rate_Conference.png")

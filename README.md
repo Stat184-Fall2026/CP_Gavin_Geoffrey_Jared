@@ -18,7 +18,7 @@ One interesting thing that we noticed was when we looked at win percentages of t
 
 ## Current Plan
 
-Please see [here] for our detailed plan, that goes step by step how this project was created.
+Please see [here](Plans.Rmd) for our detailed plan, that goes step by step how this project was created.
 
 ## Repo Structure
 
