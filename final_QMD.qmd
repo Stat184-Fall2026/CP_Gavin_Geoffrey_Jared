@@ -1,9 +1,9 @@
 ---
 title: "Final Project Basketball Analysis"
 author: 
-    - Jared Stoddart
-    - Geoffrey Sauk 
-    - Gavin Reinhert
+  - Jared Stoddart
+  - Geoffrey Sauk 
+  - Gavin Reinhert
 date: "Nov. 7, 2026"
 date-modified: now
 lang: en
@@ -354,7 +354,7 @@ players_Season |>
   )
 ```
 
-Next, 
+Next, check this out
 
 ```{r}
 #| label: fig-top_30_Chart
@@ -471,7 +471,7 @@ ggplot(salary_outliers, aes(x = diff_Short, y = Player, color = status)) +
     subtitle = "Top 15 Most Underpaid vs. Top 15 Most Overpaid Players | Minimum 1,000 Minutes"
   ) +
   theme_bw() +
-  theme(legend.position = "top")
+  theme(legend.position = "bottom")
 ```
 
 @fig-top_30_Chart shows
