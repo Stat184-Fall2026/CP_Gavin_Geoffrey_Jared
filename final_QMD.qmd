@@ -39,6 +39,7 @@ library(kableExtra)
 library(ggimage)
 library(ggrepel)
 library(patchwork)
+
 ```
 
 ## Introduction
@@ -124,11 +125,55 @@ the CARE principles are completely being satisfied.
 
 ## Case Attributes
 
+Because we have a main goal, and two different sub goals, we have three separate data sets, each including their own case and case attributes. For the main goal, where our case is the individual player, the case attributes we used are average points per game, average rebounds per game, average assists per game, and salary. All other case attributes used (impact score), can be derived from these 4 attributes. For our sub goal of exploring team success, our case are the teams, and our case attributes are win percentage and average salary per rotational player. Rotational player is any player that played more than 1,000 minutes during the 2025-2026 season. And lastly, for our conference difference sub goal, our case was the conference, and our case attributes are the same as the previous sub goal. 
+
 ## Player Impact Exploration
 
 ## Team Success Exploration
 
 ## Conference Difference Exploration
+
+Our last sub goal, is to see if there is a difference between the average win rates of the Eastern and Western Conference, as well as if there is a difference between the average salary of a Eastern conference player and a Western Conference player. Looking at @tbl-conference_Statistics we can see the average win percentage per conference, the standard
+
+```{r}
+#| label: tbl-conference_Statistics
+#| tbl-cap: "Win Percentage and Average Salary by Conference"
+#| tbl-pos: H
+#| lst-label: lst-table3
+#| tbl-alt: "Here is a table with basic statistics that describe the win percentage and salary based on conference."
+
+#Step 1: Load data
+tidy_Nba_Conference <- read_csv("tidy_Nba_Conference.csv")
+#Step 2: Create Statistics for table
+conference_Stats <- tidy_Nba_Conference |>
+  group_by(Conference) |>
+  summarise(
+    mean_Win = mean(win_Percentage),
+    sd_Win = sd(win_Percentage),
+    mean_Salary = mean(avg_Salary),
+    sd_Salary = sd(avg_Salary)
+  )
+#Step 3: Change values to be rounded
+conference_Stats |>
+  mutate(
+    across(c(mean_Win, sd_Win), ~ round(.x, 2)),
+    across(c(mean_Salary, sd_Salary), ~ round(.x / 1e6, 2))
+  ) |>
+  #Step 4: Create Table
+  kable(
+    col.names = c("Conference", "Average Win %", "SD Win %",
+                  "Average Salary ($M)", "SD Salary ($M)"),
+    caption = "Win Percentage and Average Salary by Conference"
+  ) |>
+  #Step 4A: Options to make table look better
+  kable_classic(
+    font_size = 8
+  ) |>
+  row_spec(0, bold = TRUE) |> 
+  row_spec(1, background = "#1D428A", color = "white") |> 
+  row_spec(2, background = "#C8102E", color = "white") 
+
+```
 
 ## Closing Thoughts
 
