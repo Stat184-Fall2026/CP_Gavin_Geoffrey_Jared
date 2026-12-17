@@ -488,12 +488,14 @@ between the average salary of a Eastern conference player and a Western
 Conference player. Looking at @tbl-conference_Statistics we can see the average
 win percentage per conference, the standard
 
+
 ```{r}
 #| label: tbl-conference_Statistics
 #| tbl-cap: "Win Percentage and Average Salary by Conference"
 #| tbl-pos: H
 #| tbl-alt: "Here is a table with basic statistics that describe the win 
 #|  percentage and salary based on conference."
+
 
 #Step 1: Load data
 tidy_Nba_Conference <- read_csv("tidy_Nba_Conference.csv")
