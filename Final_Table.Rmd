@@ -1,0 +1,37 @@
+---
+title: "Final Table"
+output: html_document
+date: "2026-12-16"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(knitr)
+
+tidy_Nba_Conference <- read_csv("tidy_Nba_Conference.csv")
+
+top_10_salary_table <- tidy_Nba_Conference |>
+  arrange(desc(avg_Salary)) |>
+  slice_head(n = 10) |>
+  mutate(
+    Logo = paste0("![", Team, "](logos/", Team, ".png)"),
+    `Average Salary` = paste0("$", format(round(avg_Salary, 0), big.mark = ",")),
+    `Win %` = paste0(round(win_Rate * 100, 1), "%")
+  ) |>
+  select(
+    `Team Name` = Team,
+    Logo,
+    `Average Salary`,
+    `Win %`
+  )
+
+kable(
+  top_10_salary_table,
+  caption = "Top 10 NBA Teams by Average Salary",
+  align = c("l", "c", "r", "r")
+)
+```
