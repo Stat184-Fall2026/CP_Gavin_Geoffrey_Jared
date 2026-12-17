@@ -7,7 +7,6 @@ library(tidyverse)
 library(knitr)
 library(kableExtra)
 library(ggimage)
-library(ggrepel)
 
 #Step 2: Make Top Player Table ----
 players_Season |>
@@ -107,9 +106,13 @@ salary_outliers <- bind_rows(
 # Step 5: Create Salary Dot plot ----
 ggplot(salary_outliers, aes(x = diff_Short, y = Player, color = status)) +
   geom_vline(xintercept = 0, linetype = "dashed", color = "gray40") +
-  geom_segment(aes(x = 0, xend = diff_Short, yend = Player), linewidth = 0.8, alpha = 0.7) +
+  geom_segment(
+    mapping = aes(x = 0, 
+                  xend = diff_Short, 
+                  yend = Player), 
+    linewidth = 0.8, alpha = 0.7) +
   geom_point(size = 3) +
-  scale_color_manual(values = c("Underpaid (Surplus)" = "#3EA39E", "Overpaid (Deficit)" = "#BC204B")) +
+  scale_color_manual(values = c("Underpaid (Surplus)" = "#99CC00", "Overpaid (Deficit)" = "#BC204B")) +
   labs(
     x = "Expected Salary - Actual Salary (Millions USD)",
     y = NULL,
