@@ -1,6 +1,9 @@
 ---
 title: "Final Project Basketball Analysis"
-author: "Jared Stoddart"
+authors: 
+    Jared Stoddart
+    Geoffrey Sauk 
+    Gavin Reinhert
 date: "Nov. 7, 2026"
 date-modified: now
 lang: en
@@ -36,4 +39,105 @@ library(kableExtra)
 library(ggimage)
 library(ggrepel)
 library(patchwork)
+```
+
+## Introduction
+
+The NBA collects and organizes a large amount of statistical information
+throughout every basketball season. These statistics are important because they
+allow the NBA, teams, coaches, analysts, and fans to understand how individual
+players perform and how successful teams are. The process of collecting this
+information begins during each game and involves a combination of trained
+statisticians, technology, and advanced tracking systems. During games, official
+statisticians record individual player and team statistics, including points,
+rebounds, assists, steals, blocks, turnovers, minutes played, and shooting
+percentages. These statistics are recorded as the game happens and are updated
+throughout each quarter so that the information stays as current as possible.
+
+In addition to traditional statistics, the NBA uses advanced technology to
+collect more detailed information about what happens on the court. Its
+player-tracking system uses cameras installed inside arenas to follow players
+and the basketball as they move around the court. This technology helps collect
+information about player speed, distance traveled, positioning, shot locations,
+and other movements that cannot always be measured through traditional
+statistics. The collected information is processed and reviewed to help ensure
+that the statistics are accurate. Once the information is organized, the NBA
+distributes it through its official website, statistical databases, and other
+platforms such as Basketball Reference and espn, allowing the public to access
+and analyze the data.
+
+The NBA also has a system for making sure these statistics are updated and
+available to the public. According to the NBA's official statistics FAQ, basic
+player and team statistics are updated in real time while games are being
+played. More advanced statistics are generally updated within 10–15 minutes
+after a game ends. This allows fans and analysts to follow individual
+performances almost immediately and compare players throughout the season. The
+NBA has also expanded its use of artificial intelligence to create more detailed
+statistics, including information about defensive positioning and individual
+player contributions that traditional box scores might not show.
+
+For us, this information is especially important because we are looking at the
+relationship between NBA player salaries, individual statistics, and overall
+team performance in the 2025-2026 season. NBA teams spend millions of dollars on
+player contracts, so understanding how much production they receive from each
+player is an important part of building a successful team. By collecting salary
+information and combining it with player statistics, we can compare how much
+players are paid to how they perform on the court. We can look at whether
+players with higher salaries tend to average more points, rebounds, and assists
+than players who earn less money. We can also examine whether teams that spend
+more money on their players tend to have better overall records or whether some
+teams are more successful at getting strong performances from lower-paid
+players.
+
+Ultimately, our goal is to use the information collected by the NBA to better
+understand how money and player performance relate to winning basketball games.
+Rather than simply assuming that the highest-paid players are always the most
+productive or that teams with the largest payrolls are the most successful, we
+want to use actual statistical data to investigate these relationships. By
+organizing, combining, and analyzing player salaries and performance statistics,
+we can identify patterns and determine whether spending more money on players
+necessarily leads to better results for an NBA team.
+
+## FAIR and CARE
+
+Before getting started, it is important to clarify and make sure that the data
+we are using follows both the FAIR and CARE principals. For FAIR, the data we
+used is located on basketball-reference, which is a well known and trusted HUB
+for collecting and sharing basketball data and statistics. They get their
+information directly from the NBA. The data we used from ESPN is also a well
+known and a trusted source for basketball and other sports data. It is not
+clearly stated where they get their data from, however they have reporters that
+collect the information themselves, and therefore are a trust worthy source.
+Both of these provide data that can be downloaded and re-used for other
+analysis, like what we are doing in this project. After we scraped and tidied
+our data, we show and explain every step, such that anyone who wants to
+replicate it, can.
+
+Both also follow the CARE principles as well. Not only can this data be used by
+NBA Teams and analysts, it can also be used by anyone who wants to learn more
+about NBA player data. Where our sources got the data is mostly known as said
+above, and even though we are comparing performance to salary, we are not
+directly judging anyone based on if they should be getting paid as much as they
+are. There is however a stipulation on whether or not the players have control
+in having their salary be publicly available data. This being said, not all of
+the CARE principles are completely being satisfied.
+
+## Case Attributes
+
+## Player Impact Exploration
+
+## Team Success Exploration
+
+## Conference Difference Exploration
+
+## Closing Thoughts
+
+{{< pagebreak >}} \# Code Appendix
+
+```{r}
+#| label: codeAppend
+#| ref-label: !expr knitr::all_labels()
+#| echo: true
+#| eval: false
+
 ```
