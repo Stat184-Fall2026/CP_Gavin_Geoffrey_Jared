@@ -17,9 +17,9 @@ library(readr)
 library(readxl)
 
 # Step 2: Load Data and double check they are what we want
-nba_Advanced_Stats <- read_csv("Stat184/Big Data/CP_Gavin_Geoffrey_Jared/nba_Advanced_Stats.csv")
-nba_Teams <- read_csv("Stat184/Big Data/CP_Gavin_Geoffrey_Jared/nba_Teams.csv")
-player_Main_Team <- read_excel("Stat184/Big Data/CP_Gavin_Geoffrey_Jared/player_Main_Team.xlsx")
+nba_Advanced_Stats <- read_csv("nba_Advanced_Stats.csv")
+nba_Teams <- read_csv("nba_Teams.csv")
+player_Main_Team <- read_excel("player_Main_Team.xlsx")
 
 View(nba_Advanced_Stats)
 View(nba_Teams)
@@ -40,7 +40,7 @@ tidy_Nba_Advanced_Stats <- nba_Advanced_Stats |>
   mutate(
     Wins = readr::parse_number(Wins),
     Loses = readr::parse_number(Loses),
-    win_Percentage = Wins * 100 / (Wins +Loses)
+    win_Percentage = Wins * 100 / (Wins + Loses)
   )
 view(tidy_Nba_Advanced_Stats)
 
@@ -87,7 +87,7 @@ tidy_Nba_Conference <- tidy_Nba_Conference |>
     Team == "Utah Jazz" ~ "UTA",
     Team == "Washington Wizards" ~ "WAS",
     )
-  ) |>
+  ) 
 
 
 # Step 7: Find total salaries for each teams main players and join to our 
@@ -105,6 +105,6 @@ tidy_Nba_Conference <- left_join(tidy_Nba_Conference, team_Salary)
 view(tidy_Nba_Conference)
 
 # Step 8: Save data set to csv file to access in other code later
-write.csv(tidy_Nba_Conference, "Stat184/Big Data/CP_Gavin_Geoffrey_Jared/tidy_Nba_Conference.csv")
+write.csv(tidy_Nba_Conference, "tidy_Nba_Conference.csv")
 
 
